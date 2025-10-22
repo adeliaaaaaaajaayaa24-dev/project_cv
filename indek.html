@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CV - [Riska] — Pendaftaran Universitas</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: linear-gradient(90deg,#6ea8fe,#b388ff);
+      --primary: #3751ff;
+      --success: #16a34a;
+      --max-width: 900px;
+      --radius: 14px;
+      --gap: 18px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: var(--bg);
+      color:#0b1220;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding: 36px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{
+      width:100%;
+      max-width: var(--max-width);
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap: var(--gap);
+      align-items:start;
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      background:var(--card);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+      position:sticky;
+      top:36px;
+      height: fit-content;
+    }
+
+    .avatar{
+      width:120px;
+      height:120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#ffd6e0,#d0f0ff);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: 'Playfair Display', serif;
+      font-size:36px;
+      color:#111827;
+      margin:0 auto 14px;
+      box-shadow: 0 8px 18px rgba(20,30,60,0.06);
+    }
+
+    h1.name{
+      font-family: 'Playfair Display', serif;
+      font-size:20px;
+      text-align:center;
+      margin:6px 0 4px;
+      letter-spacing:0.2px;
+    }
+    p.title{
+      text-align:center;
+      margin:0 0 12px;
+      color:var(--muted);
+      font-weight:600;
+      font-size:13px;
+    }
+
+    .contact{
+      margin-top:10px;
+      font-size:14px;
+      color:var(--muted);
+      line-height:1.6;
+    }
+    .contact b{color:#111827; font-weight:600}
+
+    .section-title{
+      margin-top:18px;
+      margin-bottom:10px;
+      font-size:13px;
+      color:#111827;
+      text-transform:uppercase;
+      letter-spacing:1px;
+      font-weight:700;
+    }
+
+    .pill{
+      display:inline-block;
+      background: linear-gradient(90deg,#f0f9ff,#f8f0ff);
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:600;
+      font-size:13px;
+      color:#111827;
+      margin:6px 6px 0 0;
+    }
+
+    .skill-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .progress{
+      height:8px;
+      background:#eef2ff;
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:8px;
+    }
+    .bar{height:8px;border-radius:999px;background:var(--accent);display:block;}
+
+    .sidebar .note{
+      margin-top:14px;
+      font-size:13px;
+      color:var(--muted);
+      background:#fbfbff;
+      padding:12px;
+      border-radius:10px;
+      line-height:1.45;
+    }
+
+    /* MAIN */
+    .main{
+      background:linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.98));
+      border-radius: var(--radius);
+      padding:28px;
+      box-shadow: 0 10px 30px rgba(12,18,35,0.06);
+    }
+
+    .header-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .meta {
+      max-width:70%;
+    }
+    .meta h2{
+      margin:0;
+      font-size:20px;
+      color:#0b1220;
+    }
+    .meta p{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+    .cta-group{display:flex;gap:10px;align-items:center}
+    .btn{
+      padding:10px 14px;
+      border-radius:10px;
+      font-weight:700;
+      border:0;
+      cursor:pointer;
+      background:var(--primary);
+      color:white;
+      box-shadow: 0 8px 22px rgba(55,81,255,0.12);
+      font-size:13px;
+    }
+    .btn.secondary{
+      background:transparent;
+      color:var(--primary);
+      border:1px solid rgba(55,81,255,0.12);
+      box-shadow:none;
+      font-weight:600;
+    }
+
+    .section{
+      margin-top:18px;
+      padding-bottom:6px;
+      border-bottom:1px dashed #eef2ff;
+    }
+
+    .section h3{
+      margin:0 0 10px;
+      font-size:16px;
+      color:#111827;
+    }
+
+    .item{
+      padding:12px 0;
+      display:flex;
+      gap:18px;
+      align-items:flex-start;
+    }
+
+    .item .left{
+      width:150px;
+      flex-shrink:0;
+      color:var(--muted);
+      font-size:14px;
+      font-weight:600;
+    }
+    .item .right{
+      flex:1;
+    }
+    .item .right h4{
+      margin:0;
+      font-size:15px;
+      color:#0b1220;
+    }
+    .item .right .muted{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:6px;
+    }
+    .item .right ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:14px}
+
+    /* Projects grid */
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:12px;
+      margin-top:8px;
+    }
+    .card-proj{
+      background:#fff;
+      padding:12px;
+      border-radius:10px;
+      box-shadow: 0 6px 18px rgba(12,18,35,0.04);
+      font-size:14px;
+    }
+    .tag{
+      display:inline-block;
+      font-size:12px;
+      padding:6px 8px;
+      border-radius:999px;
+      background:#f1f5ff;
+      color:#253858;
+      margin-top:8px;
+    }
+
+    /* footer small */
+    .small{
+      margin-top:10px;
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .container{grid-template-columns:1fr; padding:0 12px;}
+      .sidebar{position:relative; top:auto}
+      .meta{max-width:100%}
+      .item .left{width:140px}
+    }
+
+    /* Print friendly */
+    @media print{
+      body{background:white;padding:0}
+      .container{max-width:100%; box-shadow:none}
+      .sidebar{display:none}
+      .main{box-shadow:none;border-radius:0;padding:0}
+      .btn, .cta-group{display:none}
+      .section{border-bottom:1px solid #eee}
+      .projects{grid-template-columns:repeat(2,1fr)}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" aria-label="Informasi kontak">
+      <div class="avatar" aria-hidden="true">AB</div>
+      <h1 class="name">[RISKA]</h1>
+      <p class="title">Calon Mahasiswa — Jurusan: [Kedokteran]</p>
+
+      <div class="contact">
+        <div><b>Alamat:</b> Jl.Cipateungteung</div>
+        <div><b>Telepon:</b> +62 812 3456 7890</div>
+        <div><b>Email:</b> rska@example.com</div>
+        <div><b>Tanggal Lahir:</b> 01 Januari 2007</div>
+      </div>
+
+      <div class="section-title">Keterampilan</div>
+      <div class="skill-list">
+        <span class="pill">Microsoft Office</span>
+        <span class="pill">Public Speaking</span>
+        <span class="pill">Bernyanyi</span>
+        <span class="pill">Analisis Data</span>
+      </div>
+
+      <div class="section-title">Bahasa</div>
+      <div class="skill-list">
+        <span class="pill">Bahasa Indonesia </span>
+        <span class="pill">Bahasa Sunda</span>
+      </div>
+
+      <div class="section-title">Kualifikasi</div>
+      <div class="note">
+        <strong>Nilai Rapor:</strong>85 Selalu diatas rata rata<br>
+        <strong> Lomba:</strong> Juara 2 Lomba pupuh Sekecamatan
+      </div>
+
+      <div class="section-title">Minat</div>
+      <div class="note">
+        Kecintaan sama bernyanyi,nonton film sejarah
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main" role="main" aria-label="Curriculum Vitae Utama">
+      <div class="header-row">
+        <div class="meta">
+          <h2>[Riska]</h2>
+          <p>Calon mahasiswa jurusan <strong>[Fakultas kedokteran]</strong> — memiliki bakat dalam mapel ipa,suka membantu orang sakit</p>
+        </div>
+
+        <div class="cta-group">
+          <button class="btn" onclick="window.print()">Cetak / Simpan PDF</button>
+          <a class="btn secondary" href="mailto:nama@example.com?subject=Lamaran%20Masuk%20Universitas">Kirim Email</a>
+        </div>
+      </div>
+
+      <!-- RINGKASAN -->
+      <section class="section" aria-labelledby="ringkasan">
+        <h3 id="ringkasan">Ringkasan Singkat</h3>
+        <div class="item">
+          <div class="left">Tujuan</div>
+          <div class="right">
+            <h4>Motivasi Masuk Universitas</h4>
+            <p class="muted">Saya ingin melanjutkan pendidikan <strong>[Fakultas kedokteran]</strong> untuk mengembangkan pemahaman yang mendalam tentang [kesehatan]. Berkomitmen untuk berkontribusi melalui penelitian, organisasi, dan kegiatan akademik.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PENDIDIKAN -->
+      <section class="section" aria-labelledby="pendidikan">
+        <h3 id="pendidikan">Pendidikan</h3>
+
+        <div class="item">
+          <div class="left">2023 - 2025</div>
+          <div class="right">
+            <h4>SMK Negeri 1 CAMPAKA  — PPLG</h4>
+            <div class="muted">Rata-rata rapor: 80% — Mata pelajaran unggulan:</div>
+            <ul>
+              <li>Koordinator Mediktif (2025-2026)</li>
+              <li>Sekertaris eskul (2025—2026)</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="left">2017 - 2022</div>
+          <div class="right">
+            <h4>SMP Negeri 6 Campaka</h4>
+            <div class="muted">Aktivitas:, Pramuka</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRESTASI -->
+      <section class="section" aria-labelledby="prestasi">
+        <h3 id="prestasi">Prestasi & Penghargaan</h3>
+
+        <div class="item">
+          <div class="left">2024</div>
+          <div class="right">
+            <h4>Juara 2-lomba pupuh</h4>
+            <div class="muted">Mendapatkan sertifikat+piala.</div>
+          </div>
+        </div>
+
+      
+      </section>
+
+      <!-- KEGIATAN EKSTRA -->
+      <section class="section" aria-labelledby="kegiatan">
+        <h3 id="kegiatan">Kegiatan Ekstrakurikuler</h3>
+
+        <div class="item">
+          <div class="left">2024—2025</div>
+          <div class="right">
+            <h4>Paskibra</h4>
+         
+         >
+            <ul>
+              <li>Mengelola jadwal latihan </li>
+             
+            </ul>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="left">2022—2024</div>
+          <div class="right">
+            <h4>Tim mediktif</h4>
+            <div class="muted">Membuat design,flayer,banner dll</div>
+          </div>
+        </div>
+      </section>
+">
+
+</body>
+</html>
